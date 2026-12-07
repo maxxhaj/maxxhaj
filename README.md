@@ -66,11 +66,10 @@ teacher  ---------------------------------------------------.
                                                              '-------
                               | distil
                               v
-student  |    |      |   |     ||    |   ||  | ||- **Infinito 2k26** · Lead architect of IIT Patna's fest platform: API, auth, payments and registrations, in a TypeScript monorepo.
-- **[Zynk](https://github.com/maxxhaj/Zynk)** · Classrooms and live meetings in one realtime app, on a mediasoup video server.
-- **[SkillIssue.ai](https://github.com/Saad-Manda/SkillIssue.ai)** · A multi-agent mock interviewer that reads the job description before it reads you.
-- **[SpryzeX](https://github.com/maxxhaj/SpryzeX)** · An assembler, an emulator and a terminal IDE for an instruction set I extended.
-- **[vault-scaffold](https://github.com/maxxhaj/vault-scaffold)** · A Claude Code skill that interviews you, then builds your second brain in Obsidian.
+student  |    |      |   |     ||    |   ||  | ||| | || ||||| ||||
+                                                     engine cycles ->
+```
+<sub>PyTorch · spiking neural nets · knowledge distillation</sub>
 
 <br>
 
@@ -109,13 +108,11 @@ It watches business metrics for movement that actually matters, reconciles sourc
 
 ### Also built
 
-| | |
-|:--|:--|
-| **Infinito 2k26** | Lead architect of IIT Patna's fest platform: API, auth, payments and registrations, in a TypeScript monorepo. |
-| **[Zynk](https://github.com/maxxhaj/Zynk)** | Classrooms and live meetings in one realtime app, on a mediasoup video server. |
-| **[SkillIssue.ai](https://github.com/Saad-Manda/SkillIssue.ai)** | A multi-agent mock interviewer that reads the job description before it reads you. |
-| **[SpryzeX](https://github.com/maxxhaj/SpryzeX)** | An assembler, an emulator and a terminal IDE for an instruction set I extended. |
-| **[vault-scaffold](https://github.com/maxxhaj/vault-scaffold)** | A Claude Code skill that interviews you, then builds your second brain in Obsidian. |
+- **Infinito 2k26** · Lead architect of IIT Patna's fest platform: API, auth, payments and registrations, in a TypeScript monorepo.
+- **[Zynk](https://github.com/maxxhaj/Zynk)** · Classrooms and live meetings in one realtime app, on a mediasoup video server.
+- **[SkillIssue.ai](https://github.com/Saad-Manda/SkillIssue.ai)** · A multi-agent mock interviewer that reads the job description before it reads you.
+- **[SpryzeX](https://github.com/maxxhaj/SpryzeX)** · An assembler, an emulator and a terminal IDE for an instruction set I extended.
+- **[vault-scaffold](https://github.com/maxxhaj/vault-scaffold)** · A Claude Code skill that interviews you, then builds your second brain in Obsidian.
 
 <br>
 
