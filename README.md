@@ -22,12 +22,12 @@ I didn't want my work to stop every time I closed a lid. So my actual machine is
 Claude Code builds. Antigravity reads and cross-reviews. Each works in its own git worktree, so they run side by side without stepping on each other. One token-guarded tunnel carries every local web app to my phone, which is where most of my reviewing happens.
 
 ```
- the box · ARM64 · always on
-┌──────────────────────────────────┐
-│ worktree/a    claude · build     │
-│ worktree/b    agy    · review    │──── one tunnel ────▶  my phone
-│ worktree/c    agy    · read      │
-└──────────────────────────────────┘                      laptop · asleep
+ the box . ARM64 . always on
++----------------------------------+
+| worktree/a    claude  : build    |
+| worktree/b    agy     : review   |------ one tunnel ------>  my phone
+| worktree/c    agy     : read     |
++----------------------------------+                          laptop: asleep
 ```
 <sub>Linux · systemd · tmux · Bash · Python</sub>
 
@@ -41,13 +41,14 @@ bramble is a remote operating system, all in Rust, built for the setup above. `b
 `brambler`, the desktop client, draws on the GPU and renders only the state the server streams down. Keystrokes are the only thing that goes back up. An Android client and a four-word CLI (`ls`, `new`, `peek`, `attach`) speak the same protocol, so I can pick up any session from any device, mid-sentence.
 
 ```
-                ┌──── brambled ─────┐
-                │  sh   sh   agent  │
-                └─────────┬─────────┘
-          state ↓         │         ↑ keys
-      ┌───────────────────┼───────────────────┐
-  brambler             android               cli
-  (desktop, GPU)                       ls · new · peek · attach
+                 +----- brambled -----+
+                 |  sh    sh   agent  |
+                 +---------+----------+
+        state  v           |          ^  keys
+       +-------------------+-------------------+
+       |                   |                   |
+   brambler             android               cli
+ (desktop, GPU)                      ls / new / peek / attach
 ```
 <sub>Rust · GPUI · tokio · Android</sub>
 
@@ -61,10 +62,12 @@ Jet engines wear out, and guessing how many flights one has left is a classic pr
 So I distil it into a recurrent *spiking* network, one that computes in sparse, all-or-nothing pulses the way neurons do, which is what low-power neuromorphic chips are built to run. The question I care about is the trade: how much accuracy survives the move from smooth numbers to spikes.
 
 ```
-teacher   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\_______
-                              ↓ distil
-student   |    |      |   |     ||    |   ||  | ||| | || ||||| ||||
-                                                     engine cycles →
+teacher  ---------------------------------------------------.
+                                                             '-------
+                              | distil
+                              v
+student  |    |      |   |     ||    |   ||  | ||| | || ||||| ||||
+                                                     engine cycles ->
 ```
 <sub>PyTorch · spiking neural nets · knowledge distillation</sub>
 
