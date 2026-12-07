@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--ink:#1a1815;--muted:#6d675d;--rule:#dcd5c8;--ac:#e0482a}
+.dark{--bg:#121110;--ink:#ece6dc;--muted:#9b948a;--rule:#2c2925;--ac:#ff6a4a}
+html,body{margin:0}
+body{width:1280px;height:400px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:0 88px;box-sizing:border-box;position:relative;overflow:hidden}
+.k{font:500 17px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.02em;margin-bottom:26px}
+.k b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ac);margin-right:12px;vertical-align:1px}
+h1{font:400 96px/1 Fraunces,serif;font-variation-settings:"opsz" 144,"SOFT" 50;letter-spacing:-.025em;margin:0}
+h1 em{color:var(--ac);font-weight:350}
+svg{position:absolute;right:70px;top:70px;width:330px}
+.sp{stroke:var(--ac);stroke-width:3;stroke-linecap:round}
+.ln{fill:none;stroke:var(--ink);stroke-width:2.4}
+.t{font:14px 'JetBrains Mono',monospace;fill:var(--muted)}
+</style></head><body>
+<div class="k"><b></b>maxxhaj · Md Minhaj Uddin · CS at IIT Patna</div>
+<h1>My laptop sleeps.<br><em>My work doesn’t.</em></h1>
+<svg viewBox="0 0 330 260" id="s"></svg>
+<script>
+if(location.hash=='#dark')document.documentElement.className='dark';
+const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
+const p=document.createElementNS(NS,'path');p.setAttribute('class','ln');p.setAttribute('d','M0 40 C 90 42, 160 52, 220 70 S 300 96, 330 100');s.appendChild(p);
+let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+for(let row=0;row<4;row++)for(let x=2;x<328;x+=5){if(r()<0.05+0.35*(x/330)**2){const l=document.createElementNS(NS,'line');l.setAttribute('class','sp');l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',140+row*22);l.setAttribute('y2',154+row*22);s.appendChild(l)}}
+</script></body></html>
