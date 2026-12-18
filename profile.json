@@ -1,0 +1,168 @@
+{
+  "login": "maxxhaj",
+  "name": "MAXXHAJ",
+  "utc_offset_minutes": 330,
+  "tagline": [
+    "My laptop sleeps. ",
+    "My work doesn't."
+  ],
+  "bio": "My real computer is a box in the cloud where a small crew of AI agents builds, reviews and ships while I'm away. I'm writing the operating system they live in, in Rust. The rest of the time I poke at models that look at the world, imagine what happens next, then decide what to do about it.",
+  "terminal": [
+    "agents@herd:~$",
+    "shipping"
+  ],
+  "status_line": "status: asleep · output: not",
+  "show_private": [
+    "bramble",
+    "herd-vm"
+  ],
+  "hide_repos": [
+    "maxxhaj",
+    "maxxhaj.github.io"
+  ],
+  "hide_from_charts": [
+    "Infinito2026",
+    "Infinito2k26",
+    "Infinito2k25_legacy"
+  ],
+  "descriptions": {
+    "dumpling": "A pocket app where I dump every thought, link and screenshot, and an AI files it all later."
+  },
+  "projects": [
+    {
+      "name": "bramble",
+      "repo": "bramble",
+      "tags": [
+        "rust",
+        "gpui",
+        "tokio"
+      ],
+      "body": "A remote operating system. The server owns every terminal and agent session; every screen is just a window onto it. My Wi-Fi drops, my sessions don't.",
+      "note": "keystrokes go up, pixels come down"
+    },
+    {
+      "name": "herd-vm",
+      "repo": "herd-vm",
+      "tags": [
+        "linux",
+        "systemd",
+        "tmux"
+      ],
+      "body": "A four-core ARM box run by a crew of AI agents, each in its own git worktree. Services, dashboards and guardrails all live as code.",
+      "note": "if it isn't in the repo, it didn't happen"
+    },
+    {
+      "name": "SpikeDistill-RUL",
+      "repo": "SpikeDistill-RUL",
+      "tags": [
+        "pytorch",
+        "spiking nets"
+      ],
+      "body": "Teaching a brain-like spiking network what an attention-BiLSTM already knows about wearing-out jet engines.",
+      "note": "honest result included: spikes didn't win"
+    },
+    {
+      "name": "RegenDyna",
+      "repo": "RegenDyna",
+      "tags": [
+        "deep dyna-q",
+        "rl"
+      ],
+      "body": "When an EV brakes, who does the work, the motor or the pads? The agent rehearses in a learned model of the car before it decides.",
+      "note": "+18.1% return over a rule-based controller"
+    },
+    {
+      "name": "ValleyLink",
+      "repo": "valleylink-hackathon-2026",
+      "tags": [
+        "sentinel-1/2",
+        "osm"
+      ],
+      "body": "After a landslide, which villages can still reach a hospital? Satellite change laid over yesterday's road map.",
+      "note": "reports in English or Nepali"
+    },
+    {
+      "name": "SpryzeX",
+      "repo": "SpryzeX",
+      "tags": [
+        "c",
+        "go",
+        "tui"
+      ],
+      "body": "A two-pass assembler, an emulator and a terminal IDE for a tiny instruction set I kept extending.",
+      "note": "yes, I wrote an IDE for assembly. for fun."
+    }
+  ],
+  "also": [
+    {
+      "name": "vault-scaffold",
+      "body": "a Claude Code skill that interviews you, then builds your Obsidian second brain"
+    },
+    {
+      "name": "Zynk",
+      "body": "live classrooms on a self-hosted mediasoup SFU (team build)"
+    },
+    {
+      "name": "SkillIssue.ai",
+      "body": "a multi-agent mock interviewer that reads the job post before it reads you (team build)"
+    }
+  ],
+  "stack": [
+    [
+      "daily drivers",
+      [
+        "Python",
+        "Rust",
+        "TypeScript",
+        "Go",
+        "C/C++"
+      ]
+    ],
+    [
+      "ml toys",
+      [
+        "PyTorch",
+        "LoRA",
+        "deep RL",
+        "spiking nets",
+        "LangGraph"
+      ]
+    ],
+    [
+      "the plumbing",
+      [
+        "Linux",
+        "systemd",
+        "tmux",
+        "Docker",
+        "tokio",
+        "git worktrees"
+      ]
+    ],
+    [
+      "web bits",
+      [
+        "FastAPI",
+        "Next.js",
+        "Postgres",
+        "Redis",
+        "WebRTC"
+      ]
+    ]
+  ],
+  "off_keyboard": [
+    "sim racing",
+    "F1",
+    "Blender & shaders",
+    "pixel art",
+    "small games in Godot",
+    "football",
+    "too much Jujutsu Kaisen"
+  ],
+  "rules": [
+    "Boring tools that work beat clever ones I'll abandon.",
+    "If it isn't in the repo, it didn't happen.",
+    "Agents do the typing. I do the deciding.",
+    "Small and used beats big and planned."
+  ]
+}
