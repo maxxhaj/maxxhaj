@@ -163,8 +163,8 @@ def crunch(raw):
 FONTS = {  # key: (family, weight, file)
     "head": ("Chakra Petch", 700, "ChakraPetch-Bold.ttf"),
     "heads": ("Chakra Petch", 600, "ChakraPetch-SemiBold.ttf"),
-    "sans": ("IBM Plex Sans", 400, "IBMPlexSans-Regular.ttf"),
-    "sansm": ("IBM Plex Sans", 500, "IBMPlexSans-Medium.ttf"),
+    "sans": ("Maxx Sans", 400, "MaxxSans-Regular.ttf"),
+    "sansm": ("Maxx Sans", 500, "MaxxSans-Medium.ttf"),
     "mono": ("JetBrains Mono", 500, "JetBrainsMono-Medium.ttf"),
     "pix": ("Silkscreen", 400, "Silkscreen-Regular.ttf"),
 }
