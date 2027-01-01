@@ -86,16 +86,69 @@ def misreg(x, y, text, key, size, top="ink", off=(3, 2), extra="", anim=False):
             f'<g{a2}>{T(x, y, text, key, size, top, extra=extra)}</g>')
 
 
-def card(x, y, w, h, delay=0.0, shadow="blue", cut=0):
+def halftone(x0, y0, x1, y1, dens, cls, step=9, angle=22, rmax=None, op=1, clip=None):
+    """riso halftone: dots on a rotated grid, dot area follows dens(x, y) in 0..1."""
+    rmax = rmax or step * .62
+    a = math.radians(angle)
+    ca, sa = math.cos(a), math.sin(a)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    n = int((math.hypot(x1 - x0, y1 - y0) / 2 + step) / step) + 1
+    out = []
+    for i in range(-n, n + 1):
+        for j in range(-n, n + 1):
+            u, v = i * step, j * step
+            x, y = cx + u * ca - v * sa, cy + u * sa + v * ca
+            if not (x0 <= x <= x1 and y0 <= y <= y1):
+                continue
+            d = max(0.0, min(1.0, dens(x, y)))
+            if d >= .04:
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rmax * math.sqrt(d):.2f}"/>')
+    c = f' clip-path="url(#{clip})"' if clip else ""
+    return f'<g class="{cls}" fill-opacity="{op}"{c}>{"".join(out)}</g>'
+
+
+def regmark(x, y, r=6):
+    return (f'<g class="s-ink" stroke-width="1.2" fill="none"><circle cx="{x}" cy="{y}" r="{r}"/>'
+            f'<line x1="{x - r * 1.8}" y1="{y}" x2="{x + r * 1.8}" y2="{y}"/><line x1="{x}" y1="{y - r * 1.8}" x2="{x}" y2="{y + r * 1.8}"/></g>')
+
+
+def cropmarks(w, h, m=10, L=14):
+    out = []
+    for x, y, sx, sy in ((m, m, 1, 1), (w - m, m, -1, 1), (m, h - m, 1, -1), (w - m, h - m, -1, -1)):
+        out.append(f'<path d="M{x},{y + sy * L} V{y} H{x + sx * L}" fill="none" class="s-faint" stroke-width="1.2"/>')
+    return "".join(out)
+
+
+_ids = [0]
+
+
+def cid(p="c"):
+    _ids[0] += 1
+    return f"{p}{_ids[0]}"
+
+
+def mark_image(theme, x, y, w):
+    """the chosen logo (profile.json: "logo"), embedded as a small png so it needs nothing external."""
+    key = CFG.get("logo", "B")
+    fn = os.path.join(OUT, "logo", f"mark-{key}-{theme}.png")
+    if not os.path.exists(fn):
+        return ""
+    b64 = base64.b64encode(open(fn, "rb").read()).decode()
+    return f'<image x="{x}" y="{y}" width="{w}" height="{w * 840 / 880:.0f}" href="data:image/png;base64,{b64}"/>'
+
+
+def card(x, y, w, h, delay=0.0, shadow="blue", cut=0, dots=False):
     """hard-edged panel with an off-register shadow. cut>0 clips the top-right corner like a ticket."""
     if cut:
         pts = f"{x},{y} {x + w - cut},{y} {x + w},{y + cut} {x + w},{y + h} {x},{y + h}"
         sh = f"{x + 6},{y + 6} {x + w + 6 - cut},{y + 6} {x + w + 6},{y + 6 + cut} {x + w + 6},{y + h + 6} {x + 6},{y + h + 6}"
         return (f'<g class="rise" style="animation-delay:{delay:.2f}s"><polygon points="{sh}" class="fill-{shadow} mix"/>'
                 f'<polygon points="{pts}" class="bx"/></g>')
+    k = cid("k")
+    dots = halftone(x, y, x + w, y + h, lambda px, py: .5 - math.hypot(px - x - w, py - y - h) / 150, shadow, 8, 30, op=.55) if dots else ""
     return (f'<g class="rise" style="animation-delay:{delay:.2f}s">'
             f'<rect x="{x + 6:.1f}" y="{y + 6:.1f}" width="{w:.1f}" height="{h:.1f}" class="fill-{shadow} mix"/>'
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" class="bx"/></g>')
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" class="bx"/>{dots}</g>')
 
 
 def label(x, y, text, cls="faint", anchor="start"):
@@ -151,7 +204,7 @@ def css(t):
     fam = "".join(f".f-{k}{{font-family:'{v[0]}',{'ui-monospace,monospace' if k == 'mono' else 'system-ui,sans-serif'};font-weight:{v[1]}}}"
                   for k, v in FONTS.items())
     return f"""
-.bgc{{fill:{t['bg']}}} .bx{{fill:{t['box']};stroke:{t['line']};stroke-width:1.5}} .s-line{{stroke:{t['line']}}}
+.bgc{{fill:{t['bg']}}} .bgtext{{fill:{t['bg']}}} .bx{{fill:{t['box']};stroke:{t['line']};stroke-width:1.5}} .s-line{{stroke:{t['line']}}}
 .mix{{mix-blend-mode:{t['blend']}}} {cols} {fam}
 @keyframes rise{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
 @keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
@@ -167,6 +220,10 @@ def css(t):
 .slideL{{animation:sl .9s cubic-bezier(.2,1,.3,1) both}}
 .slideR{{animation:sr .9s cubic-bezier(.2,1,.3,1) both}}
 .jit{{animation:jit 7s steps(1) infinite}}
+@keyframes tape{{from{{transform:none}}to{{transform:translateX(var(--tw))}}}}
+.tape{{animation:tape 18s linear infinite}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}
+.spin{{animation:spin 60s linear infinite;transform-box:fill-box;transform-origin:center}}
 .blink{{animation:blink 1s steps(1) infinite}}
 .pop{{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}}
 .grow{{animation:grow .8s cubic-bezier(.3,1.2,.5,1) both;transform-box:fill-box;transform-origin:bottom}}
@@ -207,44 +264,68 @@ def frame(theme, h, body, title, desc, secret=""):
             f'<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>'
             f'<feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter></defs>\n'
             f'<rect width="{W}" height="{h}" class="bgc"/>\n<rect width="{W}" height="{h}" fill="url(#ht)"/>\n'
-            f'{body}\n<rect width="{W}" height="{h}" filter="url(#grain)" pointer-events="none"/>\n</svg>\n')
+            f'{body.replace("/*MARK*/", mark_image(theme, W - P - 220, P + 26 + 110 - 95, 200))}{cropmarks(W, h)}\n<rect width="{W}" height="{h}" filter="url(#grain)" pointer-events="none"/>\n</svg>\n')
 
 
 # ============================================================== panels
 def rule(s, y, left, right):
-    s.append(label(P, y + 10, left, "muted"))
+    s.append(label(P + 22, y + 10, left, "muted"))
     if right:
-        s.append(label(W - P, y + 10, right, "muted", "end"))
-    s.append(f'<line x1="{P}" y1="{y + 22}" x2="{W - P}" y2="{y + 22}" class="s-line" stroke-width="1.5"/>')
+        s.append(label(W - P - 22, y + 10, right, "muted", "end"))
+    s.append(regmark(P + 6, y + 6))
+    s.append(regmark(W - P - 6, y + 6))
+    s.append(f'<line x1="{P}" y1="{y + 21}" x2="{W - P}" y2="{y + 21}" class="s-line" stroke-width="2"/>')
+    s.append(f'<line x1="{P}" y1="{y + 26}" x2="{W - P}" y2="{y + 26}" class="s-line" stroke-width=".8"/>')
 
 
 def panel_hero(d):
     s, y = [], P
     issue = TODAY.timetuple().tm_yday
     rule(s, y, f"maxxhaj zine · issue no. {issue} · {TODAY.strftime('%d %b %Y').lower()}",
-         f"printed every morning · 2 inks")
-    y += 22
-    name, size = "maxxhaj", 178
-    s.append(f'<g class="jit">{misreg(P - 4, y + 150, name, "disp", size, "ink", (5, 4), anim=True)}</g>')
-    nw = width(name, "disp", size)
-    mx = W - P - 92
-    s.append(hollow_xx(mx, y + 84, 74, 22, 20, "hero"))
-    y += 190
+         "printed every morning · 2 inks")
+    y += 26
+    name, size = "maxxhaj", 170
+    # halftone sun behind the wordmark, riso red
+    s.append(halftone(P, y, P + 600, y + 200, lambda px, py: .95 - math.hypot((px - P - 250) / 1.7, py - y - 100) / 150, "red", 9, 22, op=.5))
+    s.append(f'<g class="jit">{misreg(P - 4, y + 148, name, "disp", size, "ink", (5, 4), anim=True)}</g>')
+    # the logo, with manga speed lines behind it
+    lw_ = 200
+    lcx, lcy = W - P - 20 - lw_ / 2, y + 110
+    lines = []
+    for k in range(48):
+        ang = 2 * math.pi * k / 48
+        r0, r1 = 92 + (k * 37 % 11), 108 + (k * 53 % 12)
+        lines.append(f'<line x1="{lcx + r0 * math.cos(ang):.1f}" y1="{lcy + r0 * math.sin(ang):.1f}" '
+                     f'x2="{lcx + r1 * math.cos(ang):.1f}" y2="{lcy + r1 * math.sin(ang):.1f}" stroke-width="{1 + k % 3 * .8:.1f}"/>')
+    s.append(f'<g class="s-faint spin" stroke-linecap="round">{"".join(lines)}</g>')
+    s.append("/*MARK*/")
+    y += 196
     a, b = CFG["tagline"]
     s.append(T(P, y + 8, a, "sanb", 24, "ink"))
     s.append(T(P + width(a, "sanb", 24), y + 8, b, "sanb", 24, "red"))
     p, n = para(P, y + 40, CFG["bio"], "sans", 15, 560, 23, "muted")
     s.append(p)
-    rx, rw, ry = W - P - 250, 250, y - 20
-    s.append(card(rx, ry, rw, 120, .2, "red", cut=18))
-    s.append(label(rx + 16, ry + 26, "status", "faint"))
-    s.append(T(rx + 16, ry + 54, CFG["terminal"][0], "mono", 13, "muted"))
-    s.append(T(rx + 16, ry + 76, CFG["terminal"][1], "mono", 15, "ink"))
+    rx, rw, ry = W - P - 250, 250, y + 2
+    s.append(card(rx, ry, rw, 110, .2, "red", cut=18))
+    s.append(label(rx + 16, ry + 24, "status", "faint"))
+    s.append(T(rx + 16, ry + 50, CFG["terminal"][0], "mono", 13, "muted"))
+    s.append(T(rx + 16, ry + 72, CFG["terminal"][1], "mono", 15, "ink"))
     cx = rx + 16 + width(CFG["terminal"][1], "mono", 15) + 4
-    s.append(f'<rect x="{cx:.1f}" y="{ry + 63}" width="9" height="16" class="red blink"/>')
-    s.append(T(rx + 16, ry + 104, CFG["status_line"], "mono", 11, "faint"))
-    y += 40 + n * 23 + 10
-    return y + P - 6, "".join(s)
+    s.append(f'<rect x="{cx:.1f}" y="{ry + 59}" width="9" height="16" class="red blink"/>')
+    s.append(T(rx + 16, ry + 96, CFG["status_line"], "mono", 11, "faint"))
+    y += max(40 + n * 23, 124) + 18
+    # ticker tape: scrolls forever
+    bits = CFG.get("ticker") or ["now printing", "the car is learning", "agents shipping", "no ai slop"]
+    tape = "  ★  ".join(t.upper() for t in bits) + "  ★  "
+    tw_ = width(tape, "mono", 13)
+    reps = int(W / tw_) + 2
+    s.append(f'<rect x="0" y="{y}" width="{W}" height="30" class="ink"/>')
+    tk = cid("tk")
+    s.append(f'<defs><clipPath id="{tk}"><rect x="0" y="{y}" width="{W}" height="30"/></clipPath></defs>')
+    s.append(f'<g clip-path="url(#{tk})"><g style="--tw:-{tw_:.1f}px" class="tape">'
+             + T(0, y + 20, tape * reps, "mono", 13, "bgtext", extra=' letter-spacing="0"') + '</g></g>')
+    y += 30
+    return y + 10, "".join(s)
 
 
 def panel_stats(d):
@@ -428,7 +509,7 @@ def panel_work(d):
             i = rowi + j
             x = P + j * (cw + G)
             sh = ["blue", "red"][(i + rowi // 2) % 2]
-            s.append(card(x, y, cw, bh, .08 * i, sh, cut=16 if i % 3 == 0 else 0))
+            s.append(card(x, y, cw, bh, .08 * i, sh, cut=16 if i % 3 == 0 else 0, dots=i % 3 != 0))
             s.append(misreg(x + 18, y + 56, f"{i + 1:02d}", "disp", 46, sh, (2, 2)))
             s.append(T(x + 80, y + 50, p["name"], "sanb", 21, "ink"))
             r = d["own"].get(p.get("repo", ""))
