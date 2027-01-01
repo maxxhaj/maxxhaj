@@ -4,25 +4,25 @@
          ╚███╔╝  ╚███╔╝      everything below is redrawn every morning by
          ██╔██╗  ██╔██╗      .github/workflows/refresh.yml. numbers come from
         ██╔╝ ██╗██╔╝ ██╗     the github api, words from profile.json, and the
-        ╚═╝  ╚═╝╚═╝  ╚═╝     little car in exhibit a trains itself (scripts/agent.py).
+        ╚═╝  ╚═╝╚═╝  ╚═╝     little car on the track trains itself  (scripts/agent.py).
                              there is one more secret on this page. it isn't in this comment.
 -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img alt="maxxhaj, printed like a two-ink riso zine. My laptop sleeps. My work doesn't." src="./assets/hero-light.svg" width="100%">
+  <img alt="My laptop sleeps. My work doesn't. The letters MAXX drawn as a red hypercar, parked under a moon." src="./assets/hero-light.svg" width="100%">
 </picture>
 
 **find me** &nbsp;→&nbsp; [maxxhaj.github.io](https://maxxhaj.github.io) &nbsp;·&nbsp; [linkedin](https://linkedin.com/in/minhaj0808) &nbsp;·&nbsp; [all repos](https://github.com/maxxhaj?tab=repositories)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
-  <img alt="Field notes: live commit numbers, a halftone heatmap with one dot per day, when I commit, and languages by commits." src="./assets/stats-light.svg" width="100%">
+  <img alt="The odometer: live commit numbers, a heatmap with one dot per day, when I commit, and languages by commits." src="./assets/stats-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-dark.svg">
-  <img alt="Exhibit A, Drunk Driver: a tabular Q-learning car that practices a few laps every morning. Today's best run is drawn in red." src="./assets/agent-light.svg" width="100%">
+  <img alt="Drunk driver: a tabular Q-learning car that practices a few laps every morning. Today's best run is drawn in red." src="./assets/agent-light.svg" width="100%">
 </picture>
 
 <details>
@@ -38,25 +38,25 @@ Its whole brain is a table, saved in [`agent/brain.json`](agent/brain.json). Its
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/oss-dark.svg">
-  <img alt="Guest appearances: pull requests I opened on other people's open-source repos, merged or still open, refreshed every morning." src="./assets/oss-light.svg" width="100%">
+  <img alt="In other people's engines: pull requests I opened on other people's open-source repos, merged or still open, refreshed every morning." src="./assets/oss-light.svg" width="100%">
 </picture>
 
 <!-- oss:start -->
-| | guest appearance | |
+| | pull request | |
 | --- | --- | --- |
+| `merged` | [l0ng-ai/openidea](https://github.com/l0ng-ai/openidea/pull/16113) | feat(notebook): add Copy Output and Copy Error Output actions |
 | `merged` | [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff/pull/9669) | LT02: Don't indent block comment lines past max_line_length |
 | `merged` | [shikijs/shiki](https://github.com/shikijs/shiki/pull/1410) | fix(primitive): apply tokenizeTimeLimit to the retokenization of captures |
+| `open` | [henrygd/beszel](https://github.com/henrygd/beszel/pull/3159) | fix(site): replace concatenated chart and alert i18n strings with full phrases |
 | `open` | [ray-project/ray](https://github.com/ray-project/ray/pull/69668) | [Data] Forward PyArrow options in read_parquet DataSource V2 |
 | `open` | [vllm-project/vllm](https://github.com/vllm-project/vllm/pull/79480) | [Bugfix][Scheduler] Atomically schedule overlapping encoder inputs to prevent deadlock |
 | `open` | [the-momentum/open-wearables](https://github.com/the-momentum/open-wearables/pull/2277) | fix(backend): backfill missing zone_offset on event re-import |
 | `open` | [rclone/rclone](https://github.com/rclone/rclone/pull/10738) | vfscache: fix files renamed during upload being left at the old name |
-| `open` | [pion/dtls](https://github.com/pion/dtls/pull/1322) | Route new ClientHello from established address to a new connection |
-| `open` | [nats-io/nats-server](https://github.com/nats-io/nats-server/pull/9101) | server: keep in-flight service import responses when account claims are updated |
 <!-- oss:end -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/work-dark.svg">
-  <img alt="Things I build for fun: bramble, herd-vm, SpikeDistill-RUL, RegenDyna, ValleyLink and SpryzeX, plus vault-scaffold, Zynk and SkillIssue.ai." src="./assets/work-light.svg" width="100%">
+  <img alt="What I build at 2am: bramble, herd-vm, SpikeDistill-RUL, RegenDyna, ValleyLink and SpryzeX, plus vault-scaffold, Zynk and SkillIssue.ai." src="./assets/work-light.svg" width="100%">
 </picture>
 
 | poke around | |
