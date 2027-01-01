@@ -19,6 +19,7 @@ from fontTools.ttLib import TTFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import data as D          # noqa: E402
 import agent as A         # noqa: E402
+from drawings import DRAWINGS  # noqa: E402
 
 ROOT, CFG, TODAY, NOW = D.ROOT, D.CFG, D.TODAY, D.NOW
 OUT = os.path.join(ROOT, "assets")
@@ -473,19 +474,26 @@ def panel_work(d):
         boxes = [(P, lw), (P + lw - lean + gap, CW - lw + lean - gap)]
         txtw = [lw - lean - pad * 2, CW - lw - pad * 2 + 8]
         bodies = [wrap(p["body"], "sans", 15, w) for p, w in zip(pair, txtw)]
-        bh = max(len(b) for b in bodies) * 22 + 128
+        bh = max(len(b) for b in bodies) * 22 + 246
         for j, p in enumerate(pair):
             (x, w), (bg, cls) = boxes[j], WORK_PAINT[(rowi + j) % len(WORK_PAINT)]
+            art = DRAWINGS.get(p.get("repo"))
+            if art:
+                bg, cls = art[:2]
             shape = (f"M{x},{y} H{x + w} L{x + w - lean},{y + bh} H{x} Z" if j == 0 else
                      f"M{x + lean},{y} H{x + w} V{y + bh} H{x} Z")
             s.append(f'<path d="{shape}" fill="{bg}"/>')
             tx = x + pad + (lean if j else 0)
+            if art:
+                _, _, aw, ah, body = art
+                k = min(104 / ah, txtw[j] / aw)
+                s.append(f'<g transform="translate({tx:.1f},{y + 24}) scale({k:.3f})" fill="none">{body}</g>')
             size = 30
             while width(p["name"], "disp", size) > txtw[j]:
                 size -= 1
-            s.append(T(tx, y + 48, p["name"], "disp", size, cls))
+            s.append(T(tx, y + 166, p["name"], "disp", size, cls))
             for i, ln in enumerate(bodies[j]):
-                s.append(T(tx, y + 78 + i * 22, ln, "sans", 15, cls))
+                s.append(T(tx, y + 196 + i * 22, ln, "sans", 15, cls))
             s.append(T(tx, y + bh - 24, p["note"], "sanb", 14, cls))
         y += bh + gap
     names = [a["name"] for a in CFG["also"]]
