@@ -37,6 +37,24 @@ Its whole brain is a table, saved in [`agent/brain.json`](agent/brain.json). Its
 </details>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/oss-dark.svg">
+  <img alt="Guest appearances: pull requests I opened on other people's open-source repos, merged or still open, refreshed every morning." src="./assets/oss-light.svg" width="100%">
+</picture>
+
+<!-- oss:start -->
+| | guest appearance | |
+| --- | --- | --- |
+| `merged` | [sqlfluff/sqlfluff](https://github.com/sqlfluff/sqlfluff/pull/9669) | LT02: Don't indent block comment lines past max_line_length |
+| `merged` | [shikijs/shiki](https://github.com/shikijs/shiki/pull/1410) | fix(primitive): apply tokenizeTimeLimit to the retokenization of captures |
+| `open` | [ray-project/ray](https://github.com/ray-project/ray/pull/69668) | [Data] Forward PyArrow options in read_parquet DataSource V2 |
+| `open` | [vllm-project/vllm](https://github.com/vllm-project/vllm/pull/79480) | [Bugfix][Scheduler] Atomically schedule overlapping encoder inputs to prevent deadlock |
+| `open` | [the-momentum/open-wearables](https://github.com/the-momentum/open-wearables/pull/2277) | fix(backend): backfill missing zone_offset on event re-import |
+| `open` | [rclone/rclone](https://github.com/rclone/rclone/pull/10738) | vfscache: fix files renamed during upload being left at the old name |
+| `open` | [pion/dtls](https://github.com/pion/dtls/pull/1322) | Route new ClientHello from established address to a new connection |
+| `open` | [nats-io/nats-server](https://github.com/nats-io/nats-server/pull/9101) | server: keep in-flight service import responses when account claims are updated |
+<!-- oss:end -->
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/work-dark.svg">
   <img alt="Things I build for fun: bramble, herd-vm, SpikeDistill-RUL, RegenDyna, ValleyLink and SpryzeX, plus vault-scaffold, Zynk and SkillIssue.ai." src="./assets/work-light.svg" width="100%">
 </picture>

@@ -129,12 +129,12 @@ def cid(p="c"):
 
 def mark_image(theme, x, y, w):
     """the chosen logo (profile.json: "logo"), embedded as a small png so it needs nothing external."""
-    key = CFG.get("logo", "B")
+    key = CFG.get("logo", "M")
     fn = os.path.join(OUT, "logo", f"mark-{key}-{theme}.png")
     if not os.path.exists(fn):
         return ""
     b64 = base64.b64encode(open(fn, "rb").read()).decode()
-    return f'<image x="{x}" y="{y}" width="{w}" height="{w * 840 / 880:.0f}" href="data:image/png;base64,{b64}"/>'
+    return f'<image x="{x}" y="{y}" width="{w}" height="{w * 640 / 840:.0f}" href="data:image/png;base64,{b64}"/>'
 
 
 def card(x, y, w, h, delay=0.0, shadow="blue", cut=0, dots=False):
@@ -264,7 +264,7 @@ def frame(theme, h, body, title, desc, secret=""):
             f'<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>'
             f'<feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter></defs>\n'
             f'<rect width="{W}" height="{h}" class="bgc"/>\n<rect width="{W}" height="{h}" fill="url(#ht)"/>\n'
-            f'{body.replace("/*MARK*/", mark_image(theme, W - P - 220, P + 26 + 110 - 95, 200))}{cropmarks(W, h)}\n<rect width="{W}" height="{h}" filter="url(#grain)" pointer-events="none"/>\n</svg>\n')
+            f'{body.replace("/*MARK*/", mark_image(theme, W - P - 230, P + 26 + 110 - 84, 220))}{cropmarks(W, h)}\n<rect width="{W}" height="{h}" filter="url(#grain)" pointer-events="none"/>\n</svg>\n')
 
 
 # ============================================================== panels
@@ -496,6 +496,67 @@ def panel_agent(d):
     return y + P, "".join(s)
 
 
+def panel_oss(d):
+    """guest appearances: pull requests on other people's repos, live from the search api."""
+    prs = d["oss"]
+    if not prs:
+        return 0, ""
+    s, y = [], P
+    rule(s, y, "guest appearances · prs on other people's repos", "live from the github api")
+    y += 44
+    nums = [(str(d["oss_merged"]), "merged", "red"), (str(d["oss_open"]), "open", "blue"), (str(d["oss_repos"]), "repos", "purp")]
+    x = P
+    for num, unit, c in nums:
+        s.append(misreg(x, y + 56, num, "disp", 66, c, (3, 2)))
+        s.append(T(x + width(num, "disp", 66) + 8, y + 52, unit, "sanb", 15, "ink"))
+        x += width(num, "disp", 66) + width(unit, "sanb", 15) + 60
+    s.append(T(W - P, y + 52, "merged or still open. closed ones stay off the wall.", "mono", 11, "faint", "end"))
+    y += 80
+    rows = prs[:12]
+    rh = 30
+    s.append(card(P, y, CW, 24 + len(rows) * rh, .15, "red"))
+    yy = y + 32
+    for i, p in enumerate(rows):
+        if i:
+            s.append(f'<line x1="{P + 16}" y1="{yy - 20}" x2="{W - P - 16}" y2="{yy - 20}" class="s-faint" stroke-width=".6" stroke-dasharray="2 4"/>')
+        tagtxt, c = ("MERGED", "red") if p["merged"] else ("OPEN", "blue")
+        s.append(f'<rect x="{P + 16}" y="{yy - 14}" width="62" height="19" class="fill-{c}"/>')
+        s.append(T(P + 47, yy, tagtxt, "mono", 11, "bgtext", "middle"))
+        s.append(T(P + 92, yy, p["repo"], "sanb", 14, "ink"))
+        tx = P + 92 + max(230, width(p["repo"], "sanb", 14) + 16)
+        title = p["title"]
+        maxw = W - P - 90 - tx
+        while width(title, "sans", 13) > maxw and len(title) > 4:
+            title = title[:-2]
+        if title != p["title"]:
+            title = title.rstrip() + "…"
+        s.append(T(tx, yy, title, "sans", 13, "muted"))
+        dt_ = dt.date.fromisoformat(p["created"][:10])
+        s.append(T(W - P - 16, yy, dt_.strftime("%d %b").lower(), "mono", 11, "faint", "end"))
+        yy += rh
+    y += 24 + len(rows) * rh
+    return y + P, "".join(s)
+
+
+def write_readme_oss(d):
+    """keeps the clickable list in README.md between the oss markers fresh."""
+    fn = os.path.join(ROOT, "README.md")
+    if not os.path.exists(fn):
+        return
+    txt = open(fn, encoding="utf-8").read()
+    a, b = "<!-- oss:start -->", "<!-- oss:end -->"
+    if a not in txt or b not in txt or not d["oss"]:
+        return
+    lines = ["", "| | guest appearance | |", "| --- | --- | --- |"]
+    for p in d["oss"][:8]:
+        badge = "merged" if p["merged"] else "open"
+        t = p["title"].replace("|", "/")
+        lines.append(f"| `{badge}` | [{p['repo']}](https://github.com/{p['repo']}/pull/{p['number']}) | {t} |")
+    lines.append("")
+    new = txt.split(a)[0] + a + "\n".join(lines) + b + txt.split(b)[1]
+    open(fn, "w", encoding="utf-8").write(new)
+
+
 def panel_work(d):
     s, y = [], P
     rule(s, y, "things i build for fun", "the hard part had my fingerprints on it")
@@ -616,6 +677,7 @@ def main():
         "hero": (panel_hero, "maxxhaj", "Giant riso wordmark, the logo, tagline and status."),
         "stats": (panel_stats, "Field notes", "Live commit numbers, a halftone heatmap, commit hours and languages."),
         "agent": (panel_agent, "Drunk Driver", "A tabular Q-learning car that trains every morning; today's best run."),
+        "oss": (panel_oss, "Guest appearances", "Pull requests I opened on other people's open-source repos, merged or open."),
         "work": (panel_work, "Things I build", "Projects I build for fun."),
         "stack": (panel_stack, "Stack receipt", "My stack printed as a receipt, house rules, and hobbies."),
     }
@@ -624,6 +686,7 @@ def main():
         h, body = fn(d)
         if h:
             built[name] = (h, body, title, desc)
+    write_readme_oss(d)
     faces = font_faces()
     for name, (h, body, title, desc) in built.items():
         for theme in THEMES:

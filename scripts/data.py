@@ -72,7 +72,21 @@ def fetch():
             break
     else:
         capped = True
-    return {"repos": repos, "commits": commits, "capped": capped}
+    # pull requests I opened on other people's repos (the open-source side)
+    prs = []
+    for page in range(1, 4):
+        try:
+            d = api("search/issues", {"q": f"author:{LOGIN} type:pr -user:{LOGIN}", "sort": "created",
+                                      "order": "desc", "per_page": 100, "page": page})
+        except Exception as e:
+            print(f"pr search failed ({e}); skipping", file=sys.stderr)
+            break
+        prs += [{"repo": it["repository_url"].split("/repos/")[1], "title": it["title"], "state": it["state"],
+                 "merged": bool((it.get("pull_request") or {}).get("merged_at")),
+                 "created": it["created_at"], "number": it["number"]} for it in d["items"]]
+        if len(d["items"]) < 100:
+            break
+    return {"repos": repos, "commits": commits, "capped": capped, "prs": prs}
 
 
 def crunch(raw):
@@ -144,7 +158,17 @@ def crunch(raw):
         r["spark"] = [by_repo_week[r["name"]][w] for w in range(11, -1, -1)]
         r["desc"] = descs.get(r["name"]) or r.get("description") or ""
 
-    return dict(per_day=per_day, start=start, end=end, total=sum(per_day.values()),
+    # open source: PRs on repos outside my own orgs and team repos
+    skip_owners = {o.lower() for o in CFG.get("oss_skip_owners", [])}
+    oss = [p for p in raw.get("prs", []) if p["repo"].split("/")[0].lower() not in skip_owners]
+    shown_oss = sorted((p for p in oss if p["merged"] or p["state"] == "open"), key=lambda p: (not p["merged"], p["created"][::-1] and ""), reverse=False)
+    shown_oss.sort(key=lambda p: p["created"], reverse=True)
+    shown_oss.sort(key=lambda p: not p["merged"])
+
+    return dict(oss=shown_oss, oss_merged=sum(p["merged"] for p in oss),
+                oss_open=sum(p["state"] == "open" for p in oss),
+                oss_repos=len({p["repo"] for p in shown_oss}),
+                per_day=per_day, start=start, end=end, total=sum(per_day.values()),
                 active=len(per_day), longest=longest, current=current, busiest=busiest,
                 hours=hours, by_repo=by_repo, langs=langs, halves=halves, recent=recent,
                 own=own, truncated=truncated,
