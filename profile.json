@@ -7,11 +7,6 @@
     "My work doesn't."
   ],
   "bio": "My real computer is a box in the cloud where a small crew of AI agents builds, reviews and ships while I'm away. I'm writing the operating system they live in, in Rust. The rest of the time I poke at models that look at the world, imagine what happens next, then decide what to do about it.",
-  "terminal": [
-    "agents@herd:~$",
-    "shipping"
-  ],
-  "status_line": "status: asleep · output: not",
   "show_private": [
     "bramble",
     "herd-vm"
@@ -165,14 +160,6 @@
     "If it isn't in the repo, it didn't happen.",
     "Agents do the typing. I do the deciding.",
     "Small and used beats big and planned."
-  ],
-  "logo": "M",
-  "ticker": [
-    "now printing",
-    "the car is learning",
-    "agents shipping while i sleep",
-    "zero ai slop",
-    "two inks, one overprint"
   ],
   "oss_skip_owners": [
     "maxxhaj",
