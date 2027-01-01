@@ -26,6 +26,7 @@ jobs:
       - run: pip install fonttools brotli
       # PROFILE_TOKEN is optional: a read-only token that lets the charts count
       # private repos too. Without it, only public activity is counted.
+      # trains the Drunk Driver car a few laps, then redraws every picture
       - run: python scripts/build.py
         env:
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -34,10 +35,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
+          git add assets agent
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "refresh profile stats"
+            git commit -m "morning print: fresh stats, the car practised"
             git push
           fi

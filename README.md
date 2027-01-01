@@ -1,16 +1,44 @@
-<!-- The pictures in ./assets are rebuilt every morning by .github/workflows/refresh.yml.
-     Words, projects and stack live in profile.json; every number and chart comes from the GitHub API. -->
+<!--
+        ██╗  ██╗██╗  ██╗
+        ╚██╗██╔╝╚██╗██╔╝     hi, source reader.
+         ╚███╔╝  ╚███╔╝      everything below is redrawn every morning by
+         ██╔██╗  ██╔██╗      .github/workflows/refresh.yml. numbers come from
+        ██╔╝ ██╗██╔╝ ██╗     the github api, words from profile.json, and the
+        ╚═╝  ╚═╝╚═╝  ╚═╝     little car in exhibit a trains itself (scripts/agent.py).
+                             there is one more secret on this page. it isn't in this comment.
+-->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img alt="Maxxhaj. My laptop sleeps. My work doesn't. Live commit stats, a commit heatmap, commit hours and busiest repos." src="./assets/hero-light.svg" width="100%">
+  <img alt="maxxhaj, printed like a two-ink riso zine. My laptop sleeps. My work doesn't." src="./assets/hero-light.svg" width="100%">
 </picture>
 
 **find me** &nbsp;→&nbsp; [maxxhaj.github.io](https://maxxhaj.github.io) &nbsp;·&nbsp; [linkedin](https://linkedin.com/in/minhaj0808) &nbsp;·&nbsp; [all repos](https://github.com/maxxhaj?tab=repositories)
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
+  <img alt="Field notes: live commit numbers, a halftone heatmap with one dot per day, when I commit, and languages by commits." src="./assets/stats-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-dark.svg">
+  <img alt="Exhibit A, Drunk Driver: a tabular Q-learning car that practices a few laps every morning. Today's best run is drawn in red." src="./assets/agent-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><sub>how does the car learn? (it's real)</sub></summary>
+
+<br>
+
+Every morning a GitHub Action wakes up [`scripts/agent.py`](scripts/agent.py). The car drives 25 practice laps on this month's track with plain tabular Q-learning: −1 per move, −10 for ending up in the grass, +50 at the flag. The road is wet, so 10% of its moves go random and it has to find a line that survives mistakes. Then it drives once with no randomness, and that run is what you see in red.
+
+Its whole brain is a table, saved in [`agent/brain.json`](agent/brain.json). Its diary, one line a day, is [`agent/log.json`](agent/log.json). New month, new track, brain wiped. Nobody helps it.
+
+</details>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/work-dark.svg">
-  <img alt="Most recent pushes, and things I build for fun: bramble, herd-vm, SpikeDistill-RUL, RegenDyna, ValleyLink and SpryzeX, plus vault-scaffold, Zynk and SkillIssue.ai." src="./assets/work-light.svg" width="100%">
+  <img alt="Things I build for fun: bramble, herd-vm, SpikeDistill-RUL, RegenDyna, ValleyLink and SpryzeX, plus vault-scaffold, Zynk and SkillIssue.ai." src="./assets/work-light.svg" width="100%">
 </picture>
 
 | poke around | |
@@ -24,5 +52,24 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-  <img alt="Stack, languages by commits, repos started per half-year, what I do off the keyboard, and house rules." src="./assets/stack-light.svg" width="100%">
+  <img alt="My stack printed as a shop receipt (total: 1 sleep schedule), house rules, and what I do off the keyboard." src="./assets/stack-light.svg" width="100%">
 </picture>
+
+<details>
+<summary><sub>☠ do not open</sub></summary>
+
+<br>
+
+<img src="./assets/pfp.png" width="120" align="left" alt="the maxxhaj logo. it is hiding a message.">
+
+you opened it. ok.
+
+this picture is carrying a message in the lowest bit of its red channel. your eyes can't see it. python can:
+
+```bash
+curl -sLO https://raw.githubusercontent.com/maxxhaj/maxxhaj/main/assets/pfp.png
+python3 -c "from PIL import Image;p=Image.open('pfp.png').convert('RGB').getdata();b=''.join(str(r&1) for r,g,_ in p);n=int(b[:32],2);print(bytes(int(b[32+i*8:40+i*8],2) for i in range(n)).decode())"
+```
+
+<br clear="left">
+</details>
